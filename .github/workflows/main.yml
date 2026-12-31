@@ -1,8 +1,4 @@
-
-
-name: Build Kocak Oto Yikama APK
-
-name: Build Kocak Oto Yikama APK
+Yikama APK
 
 on:
   workflow_dispatch:
