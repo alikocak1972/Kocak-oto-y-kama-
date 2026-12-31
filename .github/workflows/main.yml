@@ -1,4 +1,5 @@
 
+
 name: Build Kocak Oto Yikama APK
 
 on:
@@ -26,6 +27,9 @@ jobs:
 
       - name: Android SDK kur
         uses: android-actions/setup-android@v3
+
+      - name: Android lisanslarini kabul et
+        run: yes | sdkmanager --licenses
 
       - name: APK olustur
         run: |
