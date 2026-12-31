@@ -1,6 +1,5 @@
 
-
-Yikama APK
+name: Build Kocak Oto Yikama APK
 
 on:
   workflow_dispatch:
@@ -28,48 +27,8 @@ jobs:
       - name: Android SDK kur
         uses: android-actions/setup-android@v4
         with:
-          accept-android-sdk-licenses: true
-          log-accepted-android-sdk-licenses: false
-
-      - name: APK olustur
-        run: |
-          chmod +x gradlew
-          ./gradlew :app:assembleDebug
-
-      - name: APK dosyasini kaydet
-        uses: actions/upload-artifact@v4
-        with:
-          name: Kocak-Oto-Yikama-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
-
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
-permissions:
-  contents: read
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Projeyi indir
-        uses: actions/checkout@v4
-
-      - name: Java kur
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
-      - name: Android SDK kur
-        uses: android-actions/setup-android@v3
-
-      - name: Android lisanslarini kabul et
-        run: yes | sdkmanager --licenses
+          accept-android-sdk-licenses: 'true'
+          log-accepted-android-sdk-licenses: 'false'
 
       - name: APK olustur
         run: |
